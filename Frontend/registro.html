@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filmly - Registro</title>
+
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/registro.css">
+</head>
+<body>
+
+  <div class="register-background"></div>
+
+  <div class="register-wrapper">
+    <div class="register-card">
+      <div class="register-logo">
+        <img src="img/logo.png" alt="Filmly">
+      </div>
+
+      <h1 class="register-title">Registro de usuario</h1>
+
+      <form id="formRegister" class="register-form">
+
+        <label class="register-label">
+          Nombre completo*
+          <input type="text" id="nombre" placeholder="Ej: Jhosue Florez" required>
+        </label>
+
+        <label class="register-label">
+          Correo electrónico*
+          <input type="email" id="correo" placeholder="correo@ejemplo.com" required>
+        </label>
+
+        <label class="register-label">
+          Contraseña*
+          <input type="password" id="clave" placeholder="Mínimo 4 caracteres" required>
+        </label>
+
+        <label class="register-label">
+          Confirmar contraseña*
+          <input type="password" id="confirmarClave" required>
+        </label>
+
+        <button type="submit" class="btn-primary">
+          ¡Registrar ahora!
+        </button>
+
+        <p class="register-login-text">
+          ¿Ya tienes cuenta?
+          <a href="index.html">Inicia sesión</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

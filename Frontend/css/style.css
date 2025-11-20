@@ -1,0 +1,68 @@
+/* --------- Global --------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0b1018;
+    color: #111827;
+    min-height: 100vh;
+}
+
+/* Botón principal reutilizable */
+.btn-primary {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: #1d74d8;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover {
+    background: #165aa6;
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Inputs globales */
+input {
+    width: 100%;
+    display: block;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-size: 0.95rem;
+    outline: none;
+    margin-top: 6px;
+    background: #0f172a;
+    color: #e5e7eb;
+}
+
+input::placeholder {
+    color: #6b7280;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* pantalla completa */
+}
+
+main {
+  flex: 1; /* empuja el footer hacia abajo */
+}

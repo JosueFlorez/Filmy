@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filmly - Panel administrativo</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos globales -->
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Estilos del panel -->
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+   <header class="navbar">
+  <div class="navbar-left">
+    <!-- Logo -->
+    <img src="img/logo.png" alt="Filmly" class="navbar-logo">
+
+    <!-- Links -->
+    <a href="inicio.html" class="navbar-link navbar-link-active">Cartelera</a>
+
+    <!-- Nuevo: botón Chat -->
+    <a href="chat.html" class="navbar-link">Chat</a>
+  </div>
+
+  <div class="navbar-right">
+    
+    <!-- Botón usuario -->
+    <button class="navbar-btn" id="btnIrPerfil">
+      <span id="userName">Usuario</span>
+    </button>
+
+    <!-- Botón admin -->
+    <button class="navbar-btn" id="btnPanelAdmin">Panel Admin</button>
+
+  </div>
+</header>
+
+
+  <main class="admin-wrapper">
+    <h1 class="admin-title">Panel administrativo</h1>
+    <p class="admin-subtitle">
+      Solo visible para usuarios con rol <strong>ADMIN</strong> o <strong>CAJERO</strong>.
+    </p>
+
+    <!-- Tabs -->
+    <div class="admin-tabs">
+      <button class="admin-tab admin-tab-active" data-tab="peliculas">Películas</button>
+      <button class="admin-tab" data-tab="usuarios">Usuarios</button>
+      <button class="admin-tab" data-tab="salas">Salas</button>
+      <button class="admin-tab" data-tab="funciones">Funciones</button>
+      <button class="admin-tab" data-tab="reportes">Boletas / Reportes</button>
+      <button class="admin-tab" data-tab="loc">LOC Sistema</button>
+    </div>
+
+    <!-- PELÍCULAS -->
+    <section id="tab-peliculas" class="admin-tab-content admin-tab-content-active">
+      <div class="admin-grid">
+        <!-- Lista -->
+        <div class="admin-card">
+          <h2 class="admin-card-title">Películas registradas</h2>
+          <div id="peliculasListaVacio" class="admin-empty">No hay películas todavía.</div>
+          <table class="admin-table" id="peliculasTabla">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Clasif.</th>
+                <th>Género</th>
+                <th>Duración</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Formulario -->
+        <div class="admin-card">
+          <h2 class="admin-card-title" id="peliculaFormTitulo">Nueva película</h2>
+          <form id="peliculaForm" class="admin-form">
+            <input type="hidden" id="peliculaId" />
+
+            <div class="admin-form-group">
+              <label for="peliculaTitulo">Título</label>
+              <input type="text" id="peliculaTitulo" required />
+            </div>
+
+            <div class="admin-form-group">
+              <label for="peliculaClasificacion">Clasificación</label>
+              <input type="text" id="peliculaClasificacion" placeholder="PG-13, +7, etc." />
+            </div>
+
+            <div class="admin-form-group">
+              <label for="peliculaGenero">Género</label>
+              <input type="text" id="peliculaGenero" />
+            </div>
+
+            <div class="admin-form-group">
+              <label for="peliculaDuracion">Duración (min)</label>
+              <input type="number" id="peliculaDuracion" min="1" />
+            </div>
+
+            <div class="admin-form-group">
+              <label for="peliculaPoster">Poster URL</label>
+              <input type="text" id="peliculaPoster" placeholder="https://..." />
+            </div>
+
+            <div class="admin-form-group">
+              <label for="peliculaSinopsis">Sinopsis</label>
+              <textarea id="peliculaSinopsis" rows="4"></textarea>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="admin-btn-primary" id="peliculaBtnGuardar">
+                Guardar
+              </button>
+              <button type="button" class="admin-btn-secondary" id="peliculaBtnCancelar">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- USUARIOS -->
+    <section id="tab-usuarios" class="admin-tab-content">
+      <div class="admin-grid">
+        <!-- Lista -->
+        <div class="admin-card">
+          <h2 class="admin-card-title">Usuarios registrados</h2>
+          <div id="usuariosListaVacio" class="admin-empty">No hay usuarios.</div>
+          <table class="admin-table" id="usuariosTabla">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>VIP</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Formulario -->
+        <div class="admin-card">
+          <h2 class="admin-card-title" id="usuarioFormTitulo">Nuevo usuario</h2>
+          <form id="usuarioForm" class="admin-form">
+            <input type="hidden" id="usuarioId" />
+
+            <div class="admin-form-group">
+              <label for="usuarioNombre">Nombre</label>
+              <input type="text" id="usuarioNombre" required />
+            </div>
+
+            <div class="admin-form-group">
+              <label for="usuarioEmail">Email</label>
+              <input type="email" id="usuarioEmail" required />
+            </div>
+
+            <div class="admin-form-group">
+              <label for="usuarioPassword">Contraseña</label>
+              <input type="password" id="usuarioPassword" placeholder="(solo al crear o cambiar)" />
+            </div>
+
+            <div class="admin-form-group">
+              <label for="usuarioRol">Rol</label>
+              <select id="usuarioRol">
+                <option value="CLIENTE">CLIENTE</option>
+                <option value="CAJERO">CAJERO</option>
+                <option value="ADMIN">ADMIN</option>
+              </select>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="usuarioVip">VIP</label>
+              <select id="usuarioVip">
+                <option value="0">No</option>
+                <option value="1">Sí</option>
+              </select>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="admin-btn-primary" id="usuarioBtnGuardar">
+                Guardar
+              </button>
+              <button type="button" class="admin-btn-secondary" id="usuarioBtnCancelar">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALAS -->
+    <section id="tab-salas" class="admin-tab-content">
+      <div class="admin-grid">
+        <!-- Lista -->
+        <div class="admin-card">
+          <h2 class="admin-card-title">Salas</h2>
+          <div id="salasListaVacio" class="admin-empty">No hay salas registradas.</div>
+          <table class="admin-table" id="salasTabla">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Capacidad</th>
+                <th>Filas</th>
+                <th>Sillas/Fila</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Formulario -->
+        <div class="admin-card">
+          <h2 class="admin-card-title" id="salaFormTitulo">Nueva sala</h2>
+          <form id="salaForm" class="admin-form">
+            <input type="hidden" id="salaId" />
+
+            <div class="admin-form-group">
+              <label for="salaNombre">Nombre</label>
+              <input type="text" id="salaNombre" placeholder="Sala 1, Sala VIP..." required />
+            </div>
+
+            <div class="admin-form-group">
+              <label for="salaFilas">Filas</label>
+              <input type="number" id="salaFilas" min="1" required />
+            </div>
+
+            <div class="admin-form-group">
+              <label for="salaSillasFila">Sillas por fila (por bloque)</label>
+              <input type="number" id="salaSillasFila" min="1" required />
+              <p class="admin-help-text">
+                Capacidad total = filas × sillas/fila × 2 bloques:
+                <strong id="salaCapacidadPreview">0</strong> sillas.
+              </p>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="admin-btn-primary" id="salaBtnGuardar">
+                Guardar
+              </button>
+              <button type="button" class="admin-btn-secondary" id="salaBtnCancelar">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNCIONES -->
+    <section id="tab-funciones" class="admin-tab-content">
+      <div class="admin-grid">
+        <!-- Lista -->
+        <div class="admin-card">
+          <h2 class="admin-card-title">Funciones</h2>
+          <div id="funcionesListaVacio" class="admin-empty">No hay funciones programadas.</div>
+          <table class="admin-table" id="funcionesTabla">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Película</th>
+                <th>Sala</th>
+                <th>Inicio</th>
+                <th>Precio base</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Formulario -->
+        <div class="admin-card">
+          <h2 class="admin-card-title" id="funcionFormTitulo">Nueva función</h2>
+          <form id="funcionForm" class="admin-form">
+            <input type="hidden" id="funcionId" />
+
+            <div class="admin-form-group">
+              <label for="funcionPelicula">Película</label>
+              <select id="funcionPelicula" required>
+                <option value="">Selecciona una película</option>
+              </select>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="funcionSala">Sala</label>
+              <select id="funcionSala" required>
+                <option value="">Selecciona una sala</option>
+              </select>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="funcionInicio">Fecha y hora de inicio</label>
+              <input type="datetime-local" id="funcionInicio" required />
+            </div>
+
+            <div class="admin-form-group">
+              <label for="funcionFin">Fecha y hora de fin (opcional)</label>
+              <input type="datetime-local" id="funcionFin" />
+            </div>
+
+            <div class="admin-form-group">
+              <label for="funcionPrecio">Precio base</label>
+              <input type="number" id="funcionPrecio" min="0" step="100" required />
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="admin-btn-primary" id="funcionBtnGuardar">
+                Guardar
+              </button>
+              <button type="button" class="admin-btn-secondary" id="funcionBtnCancelar">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- REPORTES: Boletas vendidas por película -->
+<section id="tab-reportes" class="admin-tab-content">
+  <div class="admin-card">
+    <h2 class="admin-card-title">Boletas vendidas por película</h2>
+
+    <!-- Filtro -->
+    <div class="admin-form-inline">
+      <label for="reportePeliculaSelect">Película:</label>
+      <select id="reportePeliculaSelect">
+        <option value="">Selecciona una película</option>
+      </select>
+      <button id="btnReporteVer" class="admin-btn-primary">
+        Ver boletas
+      </button>
+    </div>
+
+    <!-- Resumen -->
+    <div id="reporteResumen" class="admin-report-summary">
+      Selecciona una película para ver sus boletas vendidas.
+    </div>
+
+    <!-- Tabla -->
+    <table class="admin-table" id="reporteTicketsTabla">
+      <thead>
+        <tr>
+          <th>ID Ticket</th>
+          <th>Función</th>
+          <th>Sala</th>
+          <th>Silla</th>
+          <th>Estado</th>
+          <th>Precio final</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div id="reporteTicketsVacio" class="admin-empty">
+      No hay boletas para mostrar.
+    </div>
+  </div>
+</section>
+
+<section id="tab-loc" class="admin-tab-content">
+  <div class="admin-card">
+    <h2 class="admin-card-title">Registro de operaciones del sistema (LOC)</h2>
+    <p class="admin-subtitle">Disponible solo para administradores.</p>
+
+    <!-- Filtro por ID de usuario -->
+    <div class="admin-form-inline">
+      <label for="locUsuarioFiltro">ID de usuario (opcional):</label>
+      <input
+        type="number"
+        id="locUsuarioFiltro"
+        placeholder="Ej: 1, 2, 3..."
+        min="1"
+      />
+      <button id="btnLocBuscar" class="admin-btn-primary">
+        Buscar
+      </button>
+      <button id="btnLocLimpiar" class="admin-btn-secondary">
+        Limpiar
+      </button>
+    </div>
+
+    <!-- Resumen -->
+    <div id="locResumen" class="admin-report-summary">
+      Mostrando últimas operaciones del sistema.
+    </div>
+
+    <!-- Tabla LOC -->
+    <table class="admin-table" id="locTabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Fecha / hora</th>
+          <th>Usuario</th>
+          <th>Acción</th>
+          <th>Descripción</th>
+          <th>Duración (s)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div id="locVacio" class="admin-empty">
+      No hay registros para mostrar.
+    </div>
+  </div>
+</section>
+
+  </main>
+   <!-- FOOTER reutilizando el que ya tienes -->
+  <footer class="filmly-footer">
+  <div class="footer-content">
+    
+    <!-- Logo izquierda -->
+    <div class="footer-left">
+      <img src="img/logo.png" alt="Filmly" class="footer-logo">
+    </div>
+
+    <!-- Redes derecha -->
+    <div class="footer-right">
+      <a href="#" class="footer-icon">
+        <img src="img/Ig.png" alt="Instagram">
+      </a>
+      <a href="#" class="footer-icon">
+        <img src="img/fb.png" alt="Facebook">
+      </a>
+      <a href="#" class="footer-icon">
+        <img src="img/what.png" alt="WhatsApp">
+      </a>
+    </div>
+
+  </div>
+</footer>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+  const btnPanel = document.getElementById("btnPanelAdmin");
+  if (!btnPanel) return;
+
+  btnPanel.addEventListener("click", () => {
+    const usuarioStr = localStorage.getItem("usuario");
+    if (!usuarioStr) {
+      alert("Debes iniciar sesión para acceder.");
+      return;
+    }
+
+    const usuario = JSON.parse(usuarioStr);
+    const rol = usuario.rol || "CLIENTE";
+
+    // Solo ADMIN y CAJERO pueden entrar
+    if (rol === "ADMIN" || rol === "CAJERO") {
+      window.location.href = "admin.html";
+    } else {
+      alert("❌ Acceso denegado. Esta sección es solo para administrativos.");
+    }
+  });
+});
+  document.getElementById("btnIrPerfil").addEventListener("click", () => {
+    window.location.href = "usuario.html";
+  });
+</script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

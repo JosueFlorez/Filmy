@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filmly - Pago</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos globales / navbar -->
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Estilos de la pantalla de pago -->
+  <link rel="stylesheet" href="css/pago.css" />
+</head>
+<body>
+  <!-- Navbar -->
+ <header class="navbar">
+  <div class="navbar-left">
+    <!-- Logo -->
+    <img src="img/logo.png" alt="Filmly" class="navbar-logo">
+
+    <!-- Links -->
+    <a href="inicio.html" class="navbar-link navbar-link-active">Cartelera</a>
+
+    <!-- Nuevo: botón Chat -->
+    <a href="chat.html" class="navbar-link">Chat</a>
+  </div>
+
+  <div class="navbar-right">
+    
+    <!-- Botón usuario -->
+    <button class="navbar-btn" id="btnIrPerfil">
+      <span id="userName">Usuario</span>
+    </button>
+
+    <!-- Botón admin -->
+    <button class="navbar-btn" id="btnPanelAdmin">Panel Admin</button>
+
+  </div>
+</header>
+
+
+  <main class="pago-wrapper">
+    <!-- Título con nombre de película -->
+    <h1 id="tituloPago" class="pago-title-main">Nombre de película</h1>
+
+    <!-- Parte superior: tarjeta grande + resumen derecha -->
+    <section class="pago-top">
+      <!-- Tarjeta grande izquierda -->
+      <article class="pago-card-info">
+        <div class="pago-poster">
+          <img id="poster" src="assets/posters/default-poster.jpg" alt="Poster" />
+        </div>
+        <div class="pago-detalles">
+          <p><span class="pago-label">FECHA:</span> <span id="fechaFuncion">XXXX</span></p>
+          <p><span class="pago-label">HORA:</span> <span id="horaFuncion">XXXX</span></p>
+          <p><span class="pago-label">SALA:</span> <span id="salaFuncion">XXXX</span></p>
+          <p><span class="pago-label">SILLAS:</span> <span id="resumenSillas">XX XX</span></p>
+          <p><span class="pago-label">MULTICINE:</span> <span id="multicineNombre">FILMLY MULTICINE</span></p>
+        </div>
+      </article>
+
+      <!-- Tarjeta de resumen derecha -->
+      <aside class="pago-card-resumen">
+        <div class="pago-resumen-header">
+          Detalle de compra
+        </div>
+
+        <div class="pago-resumen-body">
+          <div class="pago-row">
+            <span>SILLAS:</span>
+            <span id="resumenSillasDetalle">XX XX</span>
+          </div>
+
+          <div class="pago-row pago-row-sub">
+            <span>( <span id="resumenCantidad">0</span> Boletos )</span>
+            <span>$<span id="subtotalEstimado">0</span></span>
+          </div>
+
+          <!-- Fila de descuento VIP (20%) -->
+          <div class="pago-row pago-row-sub" id="filaDescuentoVip" style="display: none;">
+            <span>Descuento VIP (20%)</span>
+            <span>- $<span id="descuentoVip">0</span></span>
+          </div>
+        </div>
+
+        <div class="pago-resumen-footer">
+          <span>Total a pagar:</span>
+          <span>$<span id="totalEstimado">0</span></span>
+        </div>
+
+        <!-- Mensaje opcional VIP -->
+        <p id="textoVip" style="display:none; font-size:0.8rem; color:#16a34a; margin-top:6px;">
+          Descuento VIP del 20% aplicado.
+        </p>
+      </aside>
+    </section>
+
+    <!-- Botones inferiores -->
+    <div class="pago-bottom-actions">
+      <button id="btnPagar" class="pago-btn-pagar">Ir a pagar</button>
+      <button class="btn-reservar" id="btnReservar">Reservar</button>
+    </div>
+  </main>
+
+  <footer class="filmly-footer">
+    <div class="footer-content">
+      <!-- Logo izquierda -->
+      <div class="footer-left">
+        <img src="img/logo.png" alt="Filmly" class="footer-logo">
+      </div>
+
+      <!-- Redes derecha -->
+      <div class="footer-right">
+        <a href="#" class="footer-icon">
+          <img src="img/Ig.png" alt="Instagram">
+        </a>
+        <a href="#" class="footer-icon">
+          <img src="img/fb.png" alt="Facebook">
+        </a>
+        <a href="#" class="footer-icon">
+          <img src="img/what.png" alt="WhatsApp">
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/pago.js"></script>
+  <script>
+    // por si quieres que el botón usuario lleve al perfil
+    const btnPerfil = document.getElementById("btnIrPerfil");
+    if (btnPerfil) {
+      btnPerfil.addEventListener("click", () => {
+        window.location.href = "usuario.html";
+      });
+    }
+  </script>
+</body>
+</html>

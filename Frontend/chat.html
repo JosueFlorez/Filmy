@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filmly - Asistente</title>
+
+  <!-- Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos globales y del chat -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+</head>
+<body>
+  <!-- NAVBAR reutilizada -->
+  <header class="navbar">
+  <div class="navbar-left">
+    <!-- Logo -->
+    <img src="img/logo.png" alt="Filmly" class="navbar-logo">
+
+    <!-- Links -->
+    <a href="inicio.html" class="navbar-link navbar-link-active">Cartelera</a>
+
+    <!-- Nuevo: botón Chat -->
+    <a href="chat.html" class="navbar-link">Chat</a>
+  </div>
+
+  <div class="navbar-right">
+    
+    <!-- Botón usuario -->
+    <button class="navbar-btn" id="btnIrPerfil">
+      <span id="userName">Usuario</span>
+    </button>
+
+    <!-- Botón admin -->
+    <button class="navbar-btn" id="btnPanelAdmin">Panel Admin</button>
+
+  </div>
+</header>
+
+
+  <main class="chat-wrapper">
+    <section class="chat-card">
+      <header class="chat-header">
+        <div class="chat-header-info">
+          <h1 class="chat-title">Asistente Filmly</h1>
+          <p class="chat-subtitle">
+            Pregúntame qué ver y te recomiendo funciones según lo que has visto.
+          </p>
+        </div>
+      </header>
+
+      <div id="chatMensajes" class="chat-messages">
+        <!-- Mensajes se agregan desde JS -->
+      </div>
+
+      <form id="chatForm" class="chat-input-area">
+        <input
+          type="text"
+          id="chatTexto"
+          class="chat-input"
+          placeholder="Ej: ¿Qué me recomiendas para este viernes en la noche?"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="chat-send-btn">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="filmly-footer">
+  <div class="footer-content">
+    
+    <!-- Logo izquierda -->
+    <div class="footer-left">
+      <img src="img/logo.png" alt="Filmly" class="footer-logo">
+   
+    </div>
+
+    <!-- Redes derecha -->
+    <div class="footer-right">
+      <a href="#" class="footer-icon">
+        <img src="img/Ig.png" alt="Instagram">
+      </a>
+      <a href="#" class="footer-icon">
+        <img src="img/fb.png" alt="Facebook">
+      </a>
+      <a href="#" class="footer-icon">
+        <img src="img/what.png" alt="WhatsApp">
+      </a>
+    </div>
+
+  </div>
+</footer>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+  const btnPanel = document.getElementById("btnPanelAdmin");
+  if (!btnPanel) return;
+
+  btnPanel.addEventListener("click", () => {
+    const usuarioStr = localStorage.getItem("usuario");
+    if (!usuarioStr) {
+      alert("Debes iniciar sesión para acceder.");
+      return;
+    }
+
+    const usuario = JSON.parse(usuarioStr);
+    const rol = usuario.rol || "CLIENTE";
+
+    // Solo ADMIN y CAJERO pueden entrar
+    if (rol === "ADMIN" || rol === "CAJERO") {
+      window.location.href = "admin.html";
+    } else {
+      alert("❌ Acceso denegado. Esta sección es solo para administrativos.");
+    }
+  });
+});
+  document.getElementById("btnIrPerfil").addEventListener("click", () => {
+    window.location.href = "usuario.html";
+  });
+</script>
+  <script src="js/api.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

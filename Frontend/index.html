@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmly - Iniciar sesión</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="icon" type="image/x-icon" href="img/fb.png">
+</head>
+
+<body>
+    <!-- Fondo difuminado -->
+    <div class="login-background"></div>
+
+    <!-- Contenedor principal -->
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-logo">
+                <!-- Cambia la ruta si tu logo está en otra carpeta/nombre -->
+                <img src="img/logo.png" alt="Filmly">
+            </div>
+
+            <h1 class="login-title">Iniciar sesión</h1>
+
+            <div class="login-form">
+                <label class="login-label">
+                    <span>Email o número de celular</span>
+                    <input type="text" id="email" placeholder="Ingresa tu correo o celular">
+                </label>
+
+                <label class="login-label">
+                    <span>Contraseña</span>
+                    <input type="password" id="password" placeholder="Ingresa tu contraseña">
+                </label>
+
+                <button id="btnLogin" class="btn-primary">Iniciar sesión</button>
+
+                <p class="login-register-text">
+                    ¿No estás registrado?
+                    <a href="registro.html">Crear cuenta</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

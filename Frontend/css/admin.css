@@ -1,0 +1,389 @@
+body {
+  background: #eef2f5;
+  font-family: "Poppins", sans-serif;
+}
+
+.admin-wrapper {
+  max-width: 1200px;
+  margin: 30px auto 40px;
+  padding: 0 20px 40px;
+}
+
+.admin-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.admin-subtitle {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+.admin-tabs {
+  display: inline-flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  padding: 4px;
+}
+
+.admin-tab {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: #374151;
+}
+
+.admin-tab-active {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.admin-tab-content {
+  display: none;
+}
+
+.admin-tab-content-active {
+  display: block;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+  gap: 20px;
+}
+
+.admin-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.admin-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.admin-empty {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.admin-help-text {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.admin-table thead {
+  background: #f3f4f6;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.admin-table th {
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.admin-table td {
+  color: #111827;
+}
+
+.admin-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.admin-tag--vip {
+  background: #fde68a;
+  color: #92400e;
+}
+
+.admin-tag--rol {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-form-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.admin-form-group input,
+.admin-form-group select,
+.admin-form-group textarea {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus,
+.admin-form-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px #2563eb33;
+}
+
+.admin-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.admin-btn-primary,
+.admin-btn-secondary,
+.admin-btn-small {
+  border-radius: 999px;
+  border: none;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 7px 14px;
+}
+
+.admin-btn-primary {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.admin-btn-secondary {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.admin-btn-small {
+  padding: 4px 10px;
+  font-size: 0.75rem;
+}
+
+.admin-btn-small.edit {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.admin-btn-small.delete {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ====== NAVBAR (estilo Figma) ====== */
+.navbar {
+  width: 100%;
+  background: #0f4c81; /* azul Figma */
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.navbar-logo {
+  height: 80px;              /* logo más grande */
+  margin-right: 40px;
+}
+
+.navbar-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.navbar-link:hover,
+.navbar-link-active {
+  opacity: 1;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.navbar-btn {
+  padding: 8px 18px;
+  background: #1f6db2;
+  border-radius: 8px;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.navbar-btn:hover {
+  background: #18568a;
+}
+
+.navbar-cart {
+  width: 26px;
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.filmly-footer {
+  width: 100%;
+  background-color: #0F4C81; 
+  padding: 30px 50px;       
+  margin-top: 40px;
+}
+
+.footer-content {
+  max-width: 1400px;        
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo izquierda */
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;                 
+}
+
+.footer-logo {
+  width: 80px;               
+  filter: brightness(0) invert(1);
+}
+
+.footer-brand {
+  color: white;
+  font-size: 2rem;           
+  font-weight: 600;
+}
+
+/* Iconos redes */
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.footer-icon img {
+  width: 34px;
+  height: 34px;
+  filter: brightness(0) invert(1);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.footer-icon img:hover {
+  opacity: 0.75;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .footer-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-right {
+    gap: 20px;
+  }
+
+  .footer-brand {
+    font-size: 1.6rem;
+  }
+}
+.admin-form-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.admin-form-inline select {
+  min-width: 220px;
+}
+
+.admin-report-summary {
+  font-size: 0.9rem;
+  color: #374151;
+  margin-bottom: 10px;
+}
+.admin-report-summary strong {
+  font-weight: 600;
+}
+
+.admin-form-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.admin-form-inline input,
+.admin-form-inline select {
+  min-width: 180px;
+}
+
+.admin-report-summary {
+  font-size: 0.9rem;
+  color: #374151;
+  margin-bottom: 10px;
+}
+
+.admin-report-summary strong {
+  font-weight: 600;
+}

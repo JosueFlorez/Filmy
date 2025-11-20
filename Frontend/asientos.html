@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filmly - Selección de sillas</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos compartidos -->
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Estilos específicos -->
+  <link rel="stylesheet" href="css/asientos.css" />
+</head>
+<body>
+  <!-- NAVBAR igual a inicio/pelicula -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <!-- Logo -->
+      <img src="img/logo.png" alt="Filmly" class="navbar-logo">
+
+      <!-- Links -->
+      <a href="inicio.html" class="navbar-link">Cartelera</a>
+      <a href="chat.html" class="navbar-link">Chat</a>
+    </div>
+
+    <div class="navbar-right">
+      <!-- Botón usuario -->
+      <button class="navbar-btn" id="btnIrPerfil">
+        <span id="userName">Usuario</span>
+      </button>
+
+      <!-- Botón admin -->
+      <button class="navbar-btn" id="btnPanelAdmin">Panel Admin</button>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL ENVUELTO -->
+  <div class="page-content">
+    <main class="asientos-layout">
+      <!-- IZQUIERDA: info de película + contador -->
+      <section class="asientos-left">
+        <article class="movie-card movie-card-large">
+          <img id="poster" src="assets/posters/default-poster.jpg" alt="Poster" />
+          <div class="movie-info">
+            <h3 id="titulo" class="movie-title">Nombre de película</h3>
+            <p class="movie-meta">
+              <span id="fechaFuncion">Fecha</span> ·
+              <span id="horaFuncion">Hora</span> ·
+              <span id="salaFuncion">Sala</span>
+            </p>
+          </div>
+        </article>
+
+        <div class="seleccion-sillas">
+          <h2 class="seleccion-title">Cantidad de sillas</h2>
+          <div class="seleccion-counter">
+            <button id="btnMenos" class="counter-btn">-</button>
+            <span id="cantidadDeseada">1</span>
+            <button id="btnMas" class="counter-btn">+</button>
+          </div>
+          <p class="seleccion-resumen">
+            Sillas seleccionadas:
+            <span id="listaSillas">Ninguna</span>
+          </p>
+          <button id="btnConfirmar" class="btn-primary">Confirmar sillas</button>
+          <button id="btnVolver" class="btn-secondary" onclick="history.back()">Volver</button>
+        </div>
+      </section>
+
+      <!-- DERECHA: mapa de sillas -->
+      <section class="asientos-right">
+        <div class="pantalla">PANTALLA</div>
+
+        <div id="gridAsientos" class="asientos-grid">
+          <!-- Se llena con JS -->
+        </div>
+
+        <div class="asientos-legend">
+          <div><span class="seat seat-demo libre"></span>Disponible</div>
+          <div><span class="seat seat-demo reservada"></span>Reservada</div>
+          <div><span class="seat seat-demo ocupada"></span>Ocupada</div>
+          <div><span class="seat seat-demo seleccionada"></span>Seleccionada</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="filmly-footer">
+    <div class="footer-content">
+      <!-- Logo izquierda -->
+      <div class="footer-left">
+        <img src="img/logo.png" alt="Filmly" class="footer-logo">
+      </div>
+
+      <!-- Redes derecha -->
+      <div class="footer-right">
+        <a href="#" class="footer-icon">
+          <img src="img/Ig.png" alt="Instagram">
+        </a>
+        <a href="#" class="footer-icon">
+          <img src="img/fb.png" alt="Facebook">
+        </a>
+        <a href="#" class="footer-icon">
+          <img src="img/what.png" alt="WhatsApp">
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const btnPanel = document.getElementById("btnPanelAdmin");
+      if (btnPanel) {
+        btnPanel.addEventListener("click", () => {
+          const usuarioStr = localStorage.getItem("usuario");
+          if (!usuarioStr) {
+            alert("Debes iniciar sesión para acceder.");
+            return;
+          }
+
+          const usuario = JSON.parse(usuarioStr);
+          const rol = usuario.rol || "CLIENTE";
+
+          // Solo ADMIN y CAJERO pueden entrar
+          if (rol === "ADMIN" || rol === "CAJERO") {
+            window.location.href = "admin.html";
+          } else {
+            alert("❌ Acceso denegado. Esta sección es solo para administrativos.");
+          }
+        });
+      }
+
+      const btnPerfil = document.getElementById("btnIrPerfil");
+      if (btnPerfil) {
+        btnPerfil.addEventListener("click", () => {
+          window.location.href = "usuario.html";
+        });
+      }
+    });
+  </script>
+  <script src="js/api.js"></script>
+  <script src="js/asientos.js"></script>
+</body>
+</html>

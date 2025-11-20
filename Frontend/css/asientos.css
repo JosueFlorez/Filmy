@@ -1,0 +1,421 @@
+/* ===== RESET / LAYOUT GENERAL ===== */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #eef2f5;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenedor entre navbar y footer */
+.page-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== NAVBAR (coherente con el resto) ===== */
+.navbar {
+  width: 100%;
+  background: #0f4c81; /* azul Figma */
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.navbar-logo {
+  height: 70px;
+  margin-right: 30px;
+}
+
+.navbar-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.navbar-link:hover,
+.navbar-link-active {
+  opacity: 1;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-btn {
+  padding: 8px 16px;
+  background: #1f6db2;
+  border-radius: 8px;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.navbar-btn:hover {
+  background: #18568a;
+}
+
+/* ===== LAYOUT ASIENTOS ===== */
+.asientos-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1.6fr);
+  gap: 40px;
+  padding: 40px 60px;
+}
+
+/* Columna izquierda */
+.asientos-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.movie-card-large {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
+}
+
+.movie-card-large img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.movie-info {
+  background: #e9f3ff;
+  padding: 12px 16px 16px;
+}
+
+.movie-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: #0f172a;
+}
+
+.movie-meta {
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+/* Selector de cantidad */
+.seleccion-sillas {
+  background: #ffffff;
+  padding: 18px 20px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+}
+
+.seleccion-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.seleccion-counter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.counter-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: none;
+  background: #1d4ed8;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+#cantidadDeseada {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.seleccion-resumen {
+  font-size: 0.85rem;
+  color: #4b5563;
+  margin-bottom: 14px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 10px 0;
+  border-radius: 10px;
+  border: none;
+  background: #1d4ed8;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 9px 0;
+  border-radius: 10px;
+  border: 1px solid #1d4ed8;
+  background: transparent;
+  color: #1d4ed8;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Columna derecha */
+.asientos-right {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 20px 24px 26px;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Barra de pantalla */
+.pantalla {
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 2px;
+  padding: 10px 0;
+  border-radius: 16px;
+  background: linear-gradient(to right, #60a5fa, #1d4ed8);
+  color: white;
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+/* Grid de filas */
+.asientos-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+/* Cada fila */
+.fila-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Tamaños base (móvil) */
+.fila-label {
+  width: 18px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.fila-seats {
+  display: flex;
+  gap: 4px;
+}
+
+.seat-gap {
+  width: 18px; /* pasillo entre bloque 1 y 2 */
+}
+
+/* Silla (móvil) */
+.seat {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 0;
+}
+
+/* Zoom escritorio */
+@media (min-width: 768px) {
+  .fila-label {
+    width: 26px;
+    font-size: 0.9rem;
+  }
+
+  .fila-seats {
+    gap: 8px;
+  }
+
+  .seat-gap {
+    width: 32px;
+  }
+
+  .seat {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .seat {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.seat-demo {
+  margin-right: 6px;
+}
+
+/* Colores por estado */
+.seat.libre {
+  background: #d1d5db; /* gris */
+}
+
+.seat.reservada {
+  background: #f97316; /* naranja */
+  cursor: not-allowed;
+}
+
+.seat.ocupada {
+  background: #ef4444; /* rojo */
+  cursor: not-allowed;
+}
+
+.seat.seleccionada {
+  background: #1d4ed8; /* azul */
+}
+
+/* Leyenda */
+.asientos-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 0.8rem;
+  color: #374151;
+}
+
+.asientos-legend div {
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive layout */
+@media (max-width: 992px) {
+  .asientos-layout {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .asientos-layout {
+    padding: 12px;
+    gap: 20px;
+  }
+
+  .asientos-right {
+    padding: 14px 10px 18px;
+  }
+
+  .pantalla {
+    font-size: 0.8rem;
+    padding: 8px 0;
+    max-width: 100%;
+  }
+}
+
+/* ===== FOOTER FILMLY ===== */
+.filmly-footer {
+  width: 100%;
+  background-color: #0F4C81;
+  padding: 30px 50px;
+  margin-top: auto; /* se pega al final */
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo izquierda */
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-logo {
+  width: 80px;
+  filter: brightness(0) invert(1);
+}
+
+/* Iconos redes */
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.footer-icon img {
+  width: 34px;
+  height: 34px;
+  filter: brightness(0) invert(1);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.footer-icon img:hover {
+  opacity: 0.75;
+  transform: scale(1.05);
+}
+
+/* Footer + navbar responsive */
+@media (max-width: 700px) {
+  .navbar {
+    padding: 10px 20px;
+    flex-wrap: wrap;
+  }
+
+  .navbar-right {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-right {
+    gap: 20px;
+  }
+}

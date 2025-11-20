@@ -1,0 +1,342 @@
+body {
+  background: #eef4f8;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Contenedor principal */
+.pago-wrapper {
+  max-width: 1200px;
+  margin: 32px auto 60px;
+ 
+}
+
+/* Título principal */
+.pago-title-main {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+  color: #111827;
+}
+
+/* Zona superior: info + resumen */
+.pago-top {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr);
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+/* Tarjeta izquierda (poster + datos) */
+.pago-card-info {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 20px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+}
+
+.pago-poster img {
+  width: 150px;
+  height: 150px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.pago-detalles p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.pago-label {
+  font-weight: 600;
+  color: #111827;
+  margin-right: 6px;
+}
+
+/* Tarjeta derecha (detalle de compra) */
+.pago-card-resumen {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.pago-resumen-header {
+  background: #0f4c81;
+  color: #ffffff;
+  text-align: center;
+  padding: 12px 0;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.pago-resumen-body {
+  padding: 16px 18px;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.pago-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.pago-row-sub {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.pago-resumen-footer {
+  background: #e5f0ff;
+  padding: 10px 18px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1f2937;
+}
+
+
+
+.pago-field label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.pago-field input,
+.pago-field select {
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  background: #edf4ff;
+  outline: none;
+}
+
+.pago-field input:focus,
+.pago-field select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.15);
+}
+
+/* Botón "Ir a pagar" */
+.pago-bottom-actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pago-btn-pagar {
+  min-width: 200px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  background: #0f4c81;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(15, 76, 129, 0.35);
+}
+
+.pago-btn-pagar:hover {
+  background: #0b3961;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .pago-top {
+    grid-template-columns: 1fr;
+  }
+
+  .pago-card-info {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+
+  .pago-user-form {
+    grid-template-columns: 1fr;
+  }
+
+  .pago-bottom-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .pago-wrapper {
+    padding: 0 12px 20px;
+  }
+
+  .pago-card-info {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .pago-poster img {
+    margin: 0 auto;
+  }
+
+  .pago-detalles {
+    text-align: left;
+  }
+}
+.btn-reservar {
+  width: 260px;
+  padding: 12px 0;
+  background: #f97316;     /* naranja */
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  display: block;
+  margin: 20px auto 0;
+  transition: .2s ease;
+}
+
+.btn-reservar:hover {
+  background: #ea580c;
+}
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  background: #0f4c81; /* azul Figma */
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.navbar-logo {
+  height: 80px;
+  margin-right: 40px;
+}
+
+.navbar-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.navbar-link:hover,
+.navbar-link-active {
+  opacity: 1;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.navbar-btn {
+  padding: 8px 18px;
+  background: #1f6db2;
+  border-radius: 8px;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.navbar-btn:hover {
+  background: #18568a;
+}
+
+.navbar-cart {
+  width: 26px;
+  filter: invert(1);
+  cursor: pointer;
+}
+/* ===== FOOTER FILMLY ===== */
+.filmly-footer {
+  width: 100%;
+  background-color: #0F4C81; 
+  padding: 30px 50px;       
+  margin-top: 40px;
+}
+
+.footer-content {
+  max-width: 1400px;        
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo izquierda */
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;                 
+}
+
+.footer-logo {
+  width: 80px;               
+  filter: brightness(0) invert(1);
+}
+
+.footer-brand {
+  color: white;
+  font-size: 2rem;           
+  font-weight: 600;
+}
+
+/* Iconos redes */
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.footer-icon img {
+  width: 34px;
+  height: 34px;
+  filter: brightness(0) invert(1);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.footer-icon img:hover {
+  opacity: 0.75;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .footer-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-right {
+    gap: 20px;
+  }
+
+  .footer-brand {
+    font-size: 1.6rem;
+  }
+}

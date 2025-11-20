@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filmly - Cartelera</title>
+
+  <!-- Fuente Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos globales y de inicio -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/inicio.css">
+</head>
+<body>
+
+  <!-- NAVBAR estilo Figma -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <!-- Logo -->
+      <img src="img/logo.png" alt="Filmly" class="navbar-logo">
+
+      <!-- Links -->
+      <a href="inicio.html" class="navbar-link navbar-link-active">Cartelera</a>
+      <a href="chat.html" class="navbar-link">Chat</a>
+    </div>
+
+    <div class="navbar-right">
+      <!-- Botón usuario -->
+      <button class="navbar-btn" id="btnIrPerfil">
+        <span id="userName">Usuario</span>
+      </button>
+
+      <!-- Botón admin -->
+      <button class="navbar-btn" id="btnPanelAdmin">Panel Admin</button>
+    </div>
+  </header>
+
+  <!-- Contenido principal (carrusel + cartelera) -->
+  <div class="page-content">
+    <!-- CARRUSEL principal -->
+    <div class="carousel">
+      <img src="img/banner.jpg" alt="Banner principal">
+
+      <div class="carousel-arrow left">❮</div>
+      <div class="carousel-arrow right">❯</div>
+    </div>
+
+    <!-- SECCIÓN CARTELERA -->
+    <main>
+      <section class="section">
+        <!-- Título + buscador -->
+        <div class="section-header">
+          <h1 class="section-title">Cartelera</h1>
+
+          <div class="home-search">
+            <div class="search-box">
+              <img src="img/lupa.png" class="search-icon" alt="Buscar">
+              <input type="text" id="searchInput" placeholder="Buscar película o género...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid donde JS inyecta las películas -->
+        <div id="moviesGrid" class="movies-grid">
+          <!-- Las tarjetas se generan dinámicamente en inicio.js -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="filmly-footer">
+    <div class="footer-content">
+      <!-- Logo izquierda -->
+      <div class="footer-left">
+        <img src="img/logo.png" alt="Filmly" class="footer-logo">
+      </div>
+
+      <!-- Redes derecha -->
+      <div class="footer-right">
+        <a href="#" class="footer-icon">
+          <img src="img/Ig.png" alt="Instagram">
+        </a>
+        <a href="#" class="footer-icon">
+          <img src="img/fb.png" alt="Facebook">
+        </a>
+        <a href="#" class="footer-icon">
+          <img src="img/what.png" alt="WhatsApp">
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const btnPanel = document.getElementById("btnPanelAdmin");
+      if (btnPanel) {
+        btnPanel.addEventListener("click", () => {
+          const usuarioStr = localStorage.getItem("usuario");
+          if (!usuarioStr) {
+            alert("Debes iniciar sesión para acceder.");
+            return;
+          }
+
+          const usuario = JSON.parse(usuarioStr);
+          const rol = usuario.rol || "CLIENTE";
+
+          // Solo ADMIN y CAJERO pueden entrar
+          if (rol === "ADMIN" || rol === "CAJERO") {
+            window.location.href = "admin.html";
+          } else {
+            alert("❌ Acceso denegado. Esta sección es solo para administrativos.");
+          }
+        });
+      }
+
+      const btnPerfil = document.getElementById("btnIrPerfil");
+      if (btnPerfil) {
+        btnPerfil.addEventListener("click", () => {
+          window.location.href = "usuario.html";
+        });
+      }
+    });
+  </script>
+  <script src="js/api.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

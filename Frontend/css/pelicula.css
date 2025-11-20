@@ -1,0 +1,360 @@
+/* ===== RESET / LAYOUT GENERAL ===== */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #eef2f5;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenedor entre navbar y footer */
+.page-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====== NAVBAR (igual que inicio) ====== */
+.navbar {
+  width: 100%;
+  background: #0f4c81; /* azul Figma */
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.navbar-logo {
+  height: 70px;
+  margin-right: 30px;
+}
+
+.navbar-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.navbar-link:hover,
+.navbar-link-active {
+  opacity: 1;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-btn {
+  padding: 8px 16px;
+  background: #1f6db2;
+  border-radius: 8px;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.navbar-btn:hover {
+  background: #18568a;
+}
+
+/* ====== LAYOUT DETALLE (3 columnas) ====== */
+.detalle-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1.3fr) 1.1fr;
+  gap: 40px;
+  padding: 40px 60px;
+}
+
+/* IZQUIERDA: card grande */
+.movie-card-large {
+  border-radius: 24px;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+}
+
+.movie-card-large img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Info dentro de la card */
+.movie-info {
+  background: #e9f3ff;
+  padding: 12px 16px 16px;
+}
+
+.movie-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: #0f172a;
+}
+
+/* Contenedor de chips */
+.movie-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+/* Chips / badges */
+.badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #ffffff;
+  display: inline-block;
+}
+
+.badge-blue {
+  background: #1d74d8;
+}
+
+.badge-red {
+  background: #d62839;
+}
+
+/* Chip más pequeño (ej: duración) */
+.badge-small {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+}
+
+/* CENTRO: Sinopsis */
+.detalle-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.detalle-title {
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: #0b1a33;
+  margin: 10px 0 16px;
+}
+
+.detalle-sinopsis {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #4b5563;
+  max-width: 550px;
+}
+
+/* DERECHA: fechas + horarios */
+.detalle-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Barra de días */
+.dias-wrapper {
+  background: #d0e4ff;
+  border-radius: 12px;
+  padding: 10px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dias-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: #3b82f6;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dias-container {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px;
+}
+
+.dia-item {
+  min-width: 70px;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #e5f0ff;
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.dia-item strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.dia-item.activo {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+/* Tarjetas de horarios */
+.horarios-outer {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.multicine-card {
+  background: #e3f0ff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+}
+
+.multicine-titulo {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.horarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.horario-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.horario-btn:hover {
+  background: #1e40af;
+}
+
+/* ===== FOOTER FILMLY ===== */
+.filmly-footer {
+  width: 100%;
+  background-color: #0F4C81;
+  padding: 30px 50px;
+  margin-top: auto; /* se pega al final */
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo izquierda */
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-logo {
+  width: 80px;
+  filter: brightness(0) invert(1);
+}
+
+/* Iconos redes */
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.footer-icon img {
+  width: 34px;
+  height: 34px;
+  filter: brightness(0) invert(1);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.footer-icon img:hover {
+  opacity: 0.75;
+  transform: scale(1.05);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+  .detalle-layout {
+    grid-template-columns: 1fr;
+    padding: 28px 18px;
+    gap: 24px;
+  }
+
+  .detalle-right {
+    order: 3;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 10px 20px;
+    gap: 8px;
+  }
+
+  .navbar-left {
+    gap: 16px;
+  }
+
+  .navbar-logo {
+    height: 56px;
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .navbar-right {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-right {
+    gap: 20px;
+  }
+}

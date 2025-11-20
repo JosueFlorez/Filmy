@@ -1,0 +1,142 @@
+### Probar servidor y BD
+GET http://localhost:4000/api/ping
+
+### LOGIN
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@cine.com",
+  "password": "1234"
+}
+
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c3VhcmlvIjoxLCJyb2wiOiJBRE1JTiIsImVzX3ZpcCI6MCwiaWF0IjoxNzYzMzM1NDcwLCJleHAiOjE3NjMzNjQyNzB9.Zc8LPuWqNmrYKfkyeTI9Ec7Dynehjrd-OSTYiKb7tNk
+
+### Crear cliente (como ADMIN)
+POST http://localhost:4000/api/usuarios
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Cliente 3",
+  "email": "cliente3@cine.com",
+  "password": "1234",
+  "id_rol": 3,
+  "es_vip": 0
+}
+
+### Login Cliente
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "cliente3@cine.com",
+  "password": "1234"
+}
+
+### Crear película
+POST http://localhost:4000/api/peliculas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titulo": "Holman pasa calculo II",
+  "sinopsis": "Pelicula de risa",
+  "duracion_min": 120,
+  "clasificacion": "PG-13",
+  "genero": "Comedia"
+}
+
+### Crear cajero
+POST http://localhost:4000/api/usuarios
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Cajero 1",
+  "email": "cajero1@cine.com",
+  "password": "1234",
+  "id_rol": 2,
+  "es_vip": 0
+}
+
+@baseUrl = http://localhost:4000/api
+
+### Crear sala (13 filas, 10 sillas por fila → 260 sillas)
+POST {{baseUrl}}/salas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Sala 2",
+  "filas": 2,
+  "sillas_por_fila": 10
+}
+
+### Crear función
+POST {{baseUrl}}/funciones
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "id_pelicula": 2,
+  "id_sala": 2,
+  "fecha_hora_inicio": "2025-11-20 10:30:00",
+  "fecha_hora_fin": "2025-11-20 12:30:00",
+  "precio_base": 18000
+}
+
+
+### Crear función 2
+POST http://localhost:4000/api/funciones
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "id_pelicula": 2,
+  "id_sala": 1,
+  "fecha_hora_inicio": "2025-11-21 16:00:00",
+  "fecha_hora_fin": "2025-11-21 18:00:00",
+  "precio_base": 15000
+  }
+
+
+@tokenCliente = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c3VhcmlvIjo1LCJyb2wiOiJDTElFTlRFIiwiZXNfdmlwIjowLCJpYXQiOjE3NjM1ODA0NjksImV4cCI6MTc2MzYwOTI2OX0.XkuKGoHN3doGwfvcEEo9CTeHf6yyddcUct4dpnPIdNQ
+### Crear reserva (cliente reserva una silla)
+POST {{baseUrl}}/reservas
+Content-Type: application/json
+Authorization: Bearer {{tokenCliente}}
+
+{
+  "id_funcion": 2,
+  "id_silla": 261,
+  "minutos_expiracion": 15
+}
+
+### Ver disponibilidad de sillas para una función
+GET {{baseUrl}}/reservas/funcion/3/disponibilidad
+Authorization: Bearer {{tokenCliente}}
+
+### Compra múltiple de tickets
+POST http://localhost:4000/api/tickets/multiples
+Content-Type: application/json
+Authorization: Bearer {{tokenCliente}}
+
+{
+  "id_funcion": 3,
+  "sillas": [264, 265, 266],
+  "id_descuento": null
+}
+
+### Ventas por película (todo el histórico)
+GET {{baseUrl}}/reportes/ventas/pelicula
+Authorization: Bearer {{token}}
+
+### Ver log del sistema (solo ADMIN)
+GET {{baseUrl}}/loc
+Authorization: Bearer {{token}}
+
+### Ver log filtrado por usuario
+GET {{baseUrl}}/loc?id_usuario=3
+Authorization: Bearer {{token}}

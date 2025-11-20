@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filmly - Mi cuenta</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos globales y navbar/footer -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/usuario.css" />
+</head>
+<body>
+  <!-- NAVBAR (puedes copiar la misma que usas en pago/inicio) -->
+ <header class="navbar">
+  <div class="navbar-left">
+    <!-- Logo -->
+    <img src="img/logo.png" alt="Filmly" class="navbar-logo">
+
+    <!-- Links -->
+    <a href="inicio.html" class="navbar-link navbar-link-active">Cartelera</a>
+
+    <!-- Nuevo: botón Chat -->
+    <a href="chat.html" class="navbar-link">Chat</a>
+  </div>
+
+  <div class="navbar-right">
+    
+    <!-- Botón usuario -->
+    <button class="navbar-btn" id="btnIrPerfil">
+      <span id="userName">Usuario</span>
+    </button>
+
+    <!-- Botón admin -->
+    <button class="navbar-btn" id="btnPanelAdmin">Panel Admin</button>
+
+  </div>
+</header>
+
+
+  <main class="usuario-wrapper">
+    <!-- Tarjeta superior con datos de usuario -->
+    <section class="usuario-header-card">
+      <div class="usuario-info">
+        <h1 id="usuarioNombre" class="usuario-nombre">Mi cuenta</h1>
+        <p id="usuarioEmail" class="usuario-email">correo@ejemplo.com</p>
+        <div class="usuario-tags">
+          <span id="usuarioRolBadge" class="badge-rol">CLIENTE</span>
+          <span id="usuarioVipBadge" class="badge-vip badge-vip--off">No VIP</span>
+        </div>
+      </div>
+
+      <div class="usuario-actions">
+        <button id="btnHacerseVip" class="btn-vip">
+          💳 Volverse VIP
+        </button>
+        <button id="btnLogout" class="btn-logout">
+          Cerrar sesión
+        </button>
+      </div>
+    </section>
+
+    <!-- Grid: Reservas / Tickets -->
+    <section class="usuario-grid">
+      <!-- Reservas -->
+      <div class="usuario-section">
+        <h2 class="usuario-section-title">Mis reservas</h2>
+        <p class="usuario-section-subtitle">
+          Aquí puedes ver, confirmar o cancelar tus reservas activas.
+        </p>
+        <div id="reservasLista" class="lista-cards"></div>
+        <p id="reservasVacio" class="texto-vacio" style="display: none;">
+          No tienes reservas registradas.
+        </p>
+      </div>
+
+      <!-- Tickets -->
+      <div class="usuario-section">
+        <h2 class="usuario-section-title">Mis tickets</h2>
+        <p class="usuario-section-subtitle">
+          Historial de compras y tickets generados.
+        </p>
+        <div id="ticketsLista" class="lista-cards"></div>
+        <p id="ticketsVacio" class="texto-vacio" style="display: none;">
+          Aún no has comprado tickets.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER reutilizando el que ya tienes -->
+  <footer class="filmly-footer">
+  <div class="footer-content">
+    
+    <!-- Logo izquierda -->
+    <div class="footer-left">
+      <img src="img/logo.png" alt="Filmly" class="footer-logo">
+    </div>
+
+    <!-- Redes derecha -->
+    <div class="footer-right">
+      <a href="#" class="footer-icon">
+        <img src="img/Ig.png" alt="Instagram">
+      </a>
+      <a href="#" class="footer-icon">
+        <img src="img/fb.png" alt="Facebook">
+      </a>
+      <a href="#" class="footer-icon">
+        <img src="img/what.png" alt="WhatsApp">
+      </a>
+    </div>
+
+  </div>
+</footer>
+ <script>
+    document.addEventListener("DOMContentLoaded", () => {
+  const btnPanel = document.getElementById("btnPanelAdmin");
+  if (!btnPanel) return;
+
+  btnPanel.addEventListener("click", () => {
+    const usuarioStr = localStorage.getItem("usuario");
+    if (!usuarioStr) {
+      alert("Debes iniciar sesión para acceder.");
+      return;
+    }
+
+    const usuario = JSON.parse(usuarioStr);
+    const rol = usuario.rol || "CLIENTE";
+
+    // Solo ADMIN y CAJERO pueden entrar
+    if (rol === "ADMIN" || rol === "CAJERO") {
+      window.location.href = "admin.html";
+    } else {
+      alert("❌ Acceso denegado. Esta sección es solo para administrativos.");
+    }
+  });
+});
+  document.getElementById("btnIrPerfil").addEventListener("click", () => {
+    window.location.href = "usuario.html";
+  });
+</script>
+  <script src="js/api.js"></script>
+  <script src="js/usuario.js"></script>
+</body>
+</html>
